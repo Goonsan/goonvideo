@@ -1,0 +1,84 @@
+---
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+
+// Lieux fournis par Olivier (novembre 2026) : tournages de l'année et mariages prévus l'année suivante.
+const faq = [
+    {
+        q: 'Vous déplacez-vous en Vendée et en Maine-et-Loire ?',
+        a: "Oui. En 2026, j'ai filmé des mariages à Aizenay et à Montaigu-Vendée, et des mariages sont prévus en 2027 à Tiercé, à La Chapelle-Saint-Laud et à Montrevault-sur-Èvre. Les frais de déplacement sont inclus dans un rayon de 100 km autour de Nantes, ce qui couvre Angers, Cholet et La Roche-sur-Yon. Au-delà, ils sont précisés sur devis.",
+    },
+    {
+        q: 'Filmez-vous en dehors des Pays de la Loire ?',
+        a: "Oui, dans tout le Grand Ouest. En 2026, j'ai par exemple filmé le mariage d'Elodie et Maxime à Saint-Pôtan, en Bretagne. Les frais de déplacement sont alors indiqués sur devis.",
+    },
+    {
+        q: 'Comment savoir si je suis disponible à votre date ?',
+        a: "Remplissez le questionnaire sur la page <a href=\"/devis/\">Demander un devis</a> en indiquant votre date et votre lieu : je vous réponds sous 48 h avec mes disponibilités et une proposition adaptée.",
+    },
+];
+---
+
+<ServiceLayout
+    title="Vidéaste en Pays de la Loire : lieux de tournage | Towa Film"
+    description="Vidéaste basé près de Nantes, je filme mariages, clips et vidéos d'entreprise en Loire-Atlantique, en Vendée et en Maine-et-Loire. Mes lieux de tournage."
+    breadcrumbName="Zone d'intervention"
+    eyebrow="Loire-Atlantique · Vendée · Maine-et-Loire"
+    heading="Vidéaste en Pays de la Loire"
+    lead="Installé à Sautron, aux portes de Nantes, je filme vos mariages, vos clips et vos vidéos d'entreprise dans toute la région : en Loire-Atlantique, en Vendée, en Maine-et-Loire, et plus loin dans le Grand Ouest."
+    serviceName="Vidéaste en Pays de la Loire"
+    serviceType="Vidéaste"
+    areaServed={[
+        { type: 'City', name: 'Nantes' },
+        { type: 'AdministrativeArea', name: 'Loire-Atlantique' },
+        { type: 'AdministrativeArea', name: 'Vendée' },
+        { type: 'AdministrativeArea', name: 'Maine-et-Loire' },
+        { type: 'AdministrativeArea', name: 'Pays de la Loire' },
+    ]}
+    videosTitle="Mes films de mariage"
+    videoCategories={['Mariage']}
+    faq={faq}
+>
+    <h2>Mes tournages de mariage en 2026</h2>
+    <ul>
+        <li><strong>Abbaretz</strong>, en Loire-Atlantique</li>
+        <li><strong>Aizenay</strong>, en Vendée</li>
+        <li><strong>Montaigu-Vendée</strong>, en Vendée</li>
+        <li><strong>Saint-Pôtan</strong>, en Bretagne (Côtes-d'Armor) : le mariage d'Elodie et Maxime, dont vous trouverez le film plus bas</li>
+    </ul>
+
+    <h2>Les mariages prévus en 2027</h2>
+    <p>En Loire-Atlantique :</p>
+    <ul>
+        <li><strong>Vigneux-de-Bretagne</strong></li>
+        <li><strong>Vieillevigne</strong></li>
+        <li><strong>Vallet</strong>, au Jardin Cleray, au cœur du vignoble nantais</li>
+        <li><strong>Mouzeil</strong>, au Château de Cop-Choux, dans le pays d'Ancenis</li>
+    </ul>
+    <p>En Maine-et-Loire :</p>
+    <ul>
+        <li><strong>Tiercé</strong></li>
+        <li><strong>La Chapelle-Saint-Laud</strong></li>
+        <li><strong>Montrevault-sur-Èvre</strong></li>
+    </ul>
+
+    <h2>Loire-Atlantique</h2>
+    <p>
+        Basé à Sautron, je couvre tout le département : la métropole nantaise (Saint-Herblain, Orvault, Rezé, Carquefou, Vertou),
+        la côte (Saint-Nazaire, La Baule, Pornic), le vignoble (Clisson, Vallet) et le pays d'Ancenis. Que ce soit pour
+        un <a href="/videaste-mariage-nantes/">film de mariage</a>, un <a href="/clip-musical-nantes/">clip musical</a> ou
+        une <a href="/video-entreprise-nantes/">vidéo d'entreprise</a>, je me déplace partout.
+    </p>
+
+    <h2>Vendée et Maine-et-Loire</h2>
+    <p>
+        J'interviens aussi en Vendée (Aizenay, Montaigu-Vendée, La Roche-sur-Yon) et en Maine-et-Loire
+        (Angers, Cholet, Tiercé, La Chapelle-Saint-Laud, Montrevault-sur-Èvre).
+    </p>
+
+    <h2>Frais de déplacement</h2>
+    <p>
+        Les <strong>frais de déplacement sont inclus dans un rayon de 100 km</strong> autour de Nantes : toute la
+        Loire-Atlantique, mais aussi Angers, Cholet ou La Roche-sur-Yon. Au-delà, par exemple en Bretagne, ils sont
+        précisés sur devis. Retrouvez toutes mes formules sur la page <a href="/tarifs/">Tarifs</a>.
+    </p>
+</ServiceLayout>

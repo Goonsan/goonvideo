@@ -20,13 +20,19 @@ interface Props {
     serviceType: string;
     videosTitle: string;
     videoCategories: Video['category'][];
-    pricingIds: PricingCategory['id'][];
+    pricingIds?: PricingCategory['id'][]; // sans tarifs : pas de section Tarifs (ex. page zone d'intervention)
+    areaServed?: { type: 'City' | 'AdministrativeArea'; name: string }[];
     faq: { q: string; a: string }[];
 }
 
 const {
     title, description, breadcrumbName, eyebrow, heading, lead,
-    serviceName, serviceType, videosTitle, videoCategories, pricingIds, faq,
+    serviceName, serviceType, videosTitle, videoCategories, pricingIds = [], faq,
+    areaServed = [
+        { type: 'City', name: 'Nantes' },
+        { type: 'AdministrativeArea', name: 'Loire-Atlantique' },
+        { type: 'AdministrativeArea', name: 'Pays de la Loire' },
+    ],
 } = Astro.props;
 
 const SITE = 'https://towafilm.fr';
@@ -49,21 +55,19 @@ const schema = [
         description,
         url: pageURL,
         provider: { '@id': `${SITE}/#business` },
-        areaServed: [
-            { '@type': 'City', name: 'Nantes' },
-            { '@type': 'AdministrativeArea', name: 'Loire-Atlantique' },
-            { '@type': 'AdministrativeArea', name: 'Pays de la Loire' },
-        ],
-        offers: categories.flatMap((category) =>
-            category.packs.map((pack) => ({
-                '@type': 'Offer',
-                name: `${category.title} – ${pack.name}`,
-                description: pack.desc,
-                price: pack.price,
-                priceCurrency: 'EUR',
-                url: pageURL,
-            })),
-        ),
+        areaServed: areaServed.map((area) => ({ '@type': area.type, name: area.name })),
+        ...(categories.length > 0 && {
+            offers: categories.flatMap((category) =>
+                category.packs.map((pack) => ({
+                    '@type': 'Offer',
+                    name: `${category.title} – ${pack.name}`,
+                    description: pack.desc,
+                    price: pack.price,
+                    priceCurrency: 'EUR',
+                    url: pageURL,
+                })),
+            ),
+        }),
     },
     {
         '@type': 'FAQPage',
@@ -111,11 +115,13 @@ const schema = [
             <p class="more-link"><a href="/portfolio/">Voir tout le portfolio →</a></p>
         </section>
 
-        <section class="block pricing">
-            <h2 class="section-title">Tarifs</h2>
-            <PricingGrid categories={categories} level={3} />
-            <p class="more-link"><a href="/tarifs/">Voir tous mes tarifs →</a></p>
-        </section>
+        {categories.length > 0 && (
+            <section class="block pricing">
+                <h2 class="section-title">Tarifs</h2>
+                <PricingGrid categories={categories} level={3} />
+                <p class="more-link"><a href="/tarifs/">Voir tous mes tarifs →</a></p>
+            </section>
+        )}
 
         <section class="block faq">
             <h2 class="section-title">Questions fréquentes</h2>
