@@ -2,6 +2,16 @@
 // 1. On récupère l'URL complète
 const pathname = new URL(Astro.request.url).pathname;
 const currentPath = pathname === "/" ? "" : pathname.replace(/\/$/, "");
+
+// Menu principal : les pages de prestation d'abord (liens utiles aux visiteurs comme à Google)
+const navLinks = [
+    { href: "/videaste-mariage-nantes/", label: "Mariage" },
+    { href: "/video-entreprise-nantes/", label: "Entreprise" },
+    { href: "/clip-musical-nantes/", label: "Clip & live" },
+    { href: "/portfolio/", label: "Portfolio" },
+    { href: "/tarifs/", label: "Tarifs" },
+    { href: "/contact/", label: "Contact" },
+];
 ---
 
 <header class="header">
@@ -24,11 +34,13 @@ const currentPath = pathname === "/" ? "" : pathname.replace(/\/$/, "");
         </button>
 
         <nav id="main-nav" class="nav">
-            <a href="/" class={currentPath === "" ? "active" : ""} 
-               aria-current={currentPath === "" ? "page" : undefined}>Home</a>
-            <a href="/portfolio/" class={currentPath === "/portfolio" ? "active" : ""}>Portfolio</a>
-            <a href="/tarifs/" class={currentPath === "/tarifs" ? "active" : ""}>Tarifs</a>
-            <a href="/contact/" class={currentPath === "/contact" ? "active" : ""}>Contact</a>
+            {navLinks.map((link) => (
+                <a
+                    href={link.href}
+                    class={currentPath === link.href.replace(/\/$/, "") ? "active" : ""}
+                    aria-current={currentPath === link.href.replace(/\/$/, "") ? "page" : undefined}
+                >{link.label}</a>
+            ))}
 
             <div class="social-links mobile-only">
                 <a href="https://www.instagram.com/towafilm.fr" target="_blank" rel="noopener" aria-label="Instagram">
@@ -175,9 +187,10 @@ const currentPath = pathname === "/" ? "" : pathname.replace(/\/$/, "");
         gap: 2.5rem; 
         align-items: center; 
 
-        a { 
+        a {
             position: relative;
-            font-weight: 500; 
+            white-space: nowrap;
+            font-weight: 500;
             text-transform: uppercase; 
             letter-spacing: 0.15em;
             font-size: 0.78rem; 
@@ -256,8 +269,10 @@ const currentPath = pathname === "/" ? "" : pathname.replace(/\/$/, "");
         }
     }
 
-        /* --- RESPONSIVE MOBILE --- */
-    @media (max-width: 900px) {
+    .header__actions .btn-primary { white-space: nowrap; }
+
+        /* --- RESPONSIVE MOBILE (et tablettes : le menu compte 6 liens) --- */
+    @media (max-width: 1100px) {
         .header { padding: 0.6rem 1rem; }
         .logo img { height: 50px; }
         .desktop-only { display: none; }
@@ -308,15 +323,18 @@ const currentPath = pathname === "/" ? "" : pathname.replace(/\/$/, "");
         }
     }
 
-    @media (min-width: 901px) {
+    @media (min-width: 1101px) {
         .mobile-only { display: none; }
     }
 
     /* --- ÉCRANS INTERMÉDIAIRES : on resserre pour que logo, menu et bouton tiennent sur une ligne --- */
-    @media (min-width: 901px) and (max-width: 1150px) {
+    @media (min-width: 1101px) and (max-width: 1400px) {
+        .header__inner { padding: 0.6rem 1.5rem; }
         .logo img { height: 56px; }
-        .nav { gap: 1.5rem; }
+        .nav { gap: 1.4rem; }
+        .nav a { letter-spacing: 0.1em; }
         .header__actions { gap: 1rem; }
+        .header__actions .social-links { display: none; } // Instagram et YouTube restent dans le pied de page
     }
 
 </style>

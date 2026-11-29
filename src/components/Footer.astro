@@ -39,6 +39,7 @@
         <a href="/politique-de-confidentialite/">Politique de confidentialité</a>
         <button type="button" id="footer-manage-cookies" class="link-button">Gérer mes cookies</button>
     </nav>
+    <p class="area">Towa Film · Olivier Gonnet, vidéaste à Nantes, en Loire-Atlantique et dans les Pays de la Loire</p>
     <p class="copyright">© {new Date().getFullYear()} TOWA FILM - Tous droits réservés.</p>
 </footer>
 
@@ -95,6 +96,13 @@ document.getElementById('footer-manage-cookies')?.addEventListener('click', () =
     .copyright {
         font-size: 0.9rem;
         opacity: 0.7;
+    }
+
+    .area {
+        font-size: 0.85rem;
+        color: vars.$muted;
+        margin: 0 auto 0.75rem;
+        max-width: 40rem;
     }
 
     .services-nav {
