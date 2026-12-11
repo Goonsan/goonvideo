@@ -9,6 +9,7 @@ export type Video = {
     description: string;
     uploadDate: string; // AAAA-MM-JJ
     duration: string;   // format ISO 8601 (ex : PT10M18S)
+    location?: string;  // lieu du tournage, affiché sous le titre (ex : 'Saint-Pôtan, Côtes-d'Armor')
 };
 
 export const videos: Video[] = [
@@ -51,6 +52,7 @@ export const videos: Video[] = [
         description: "Film du mariage d'Elodie & Maxime à Saint-Pôtan, en Bretagne, en juin 2026 : une journée de lumière d'été, de rires et d'émotion, entourés de ceux qu'ils aiment.",
         uploadDate: '2026-11-11',
         duration: 'PT9M46S',
+        location: "Saint-Pôtan, Côtes-d'Armor",
     },
     {
         id: 'XIxziMQwV5Y',

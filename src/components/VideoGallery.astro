@@ -29,6 +29,7 @@ const videoSchema = {
             embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
             contentUrl: `https://www.youtube.com/watch?v=${video.id}`,
             creator: { '@id': 'https://towafilm.fr/#olivier-gonnet' },
+            ...(video.location && { contentLocation: { '@type': 'Place', name: video.location } }),
         },
     })),
 };
@@ -77,6 +78,7 @@ const videoSchema = {
                 <!-- Hors de la zone cliquable : le nom accessible du bouton reste « Lire la vidéo : … » -->
                 <div class="category-badge">{video.category}</div>
                 <TitleTag class="video-title">{video.title}</TitleTag>
+                {video.location && <p class="video-location">{video.location}</p>}
             </div>
         ))}
     </div>
@@ -206,6 +208,7 @@ const videoSchema = {
     .video-card { position: relative; } // repère du badge, posé sur le coin de la vignette
 
     .video-title { margin: 1rem 0 0; font-size: 1.45rem; color: white; }
+    .video-location { margin: 0.35rem 0 0; font-size: 0.85rem; color: $muted; letter-spacing: 0.03em; }
     .category-badge {
         pointer-events: none; // un clic sur le badge lance quand même la vidéo
         position: absolute; top: 1rem; left: 1rem; background: rgba(17,17,17,0.8);
